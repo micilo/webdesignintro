@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprenda HTML - Curso Básico</title>
+    <!-- CSS (Estilo): Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CSS (Estilo): FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS (Estilo): Estilos personalizados para o editor de código */
+        .code-editor {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1e293b;
+            color: #e2e8f0;
+        }
+        .preview-area {
+            background-color: white;
+            border: 2px dashed #cbd5e1;
+        }
+        /* CSS (Estilo): Transição suave para as abas */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* CSS (Estilo): Estilo para destacar as tags no texto explicativo */
+        .tag-highlight {
+            background-color: #f1f5f9;
+            color: #ef4444;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- HTML (Estrutura): Cabeçalho -->
+    <header class="bg-indigo-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-3 mb-4 md:mb-0">
+                <!-- HTML (Estrutura): Imagem da Logo -->
+                <img src="https://qababoard.com/pages/wp-content/uploads/2023/03/Marca_UFMT_Vertical-1024x1024.png" onerror="this.src='https://placehold.co/100x100?text=UFMT'" alt="Logo UFMT" class="h-14 w-auto bg-white rounded p-1 mr-2 shadow-sm">
+                
+                <i class="fa-brands fa-html5 text-4xl"></i>
+                <div>
+                    <h1 class="text-2xl font-bold">Aprenda HTML</h1>
+                    <p class="text-indigo-200 text-sm">Guia interativo para iniciantes</p>
+                </div>
+            </div>
+            <!-- HTML (Estrutura): Navegação (Abas) -->
+            <nav class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchTab('home')" id="btn-home" class="tab-btn bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-50">
+                    <i class="fa-solid fa-code mr-2"></i>Prática (Início)
+                </button>
+                <button onclick="switchTab('structure')" id="btn-structure" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
+                    <i class="fa-solid fa-layer-group mr-2"></i>Estrutura
+                </button>
+                <button onclick="switchTab('text')" id="btn-text" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
+                    <i class="fa-solid fa-font mr-2"></i>Textos
+                </button>
+                <button onclick="switchTab('media')" id="btn-media" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
+                    <i class="fa-solid fa-image mr-2"></i>Mídia e Links
+                </button>
+                <!-- Novo Botão para a aba HTML vs CSS -->
+                <button onclick="switchTab('concepts')" id="btn-concepts" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
+                    <i class="fa-solid fa-scale-balanced mr-2"></i>HTML vs CSS
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HTML (Estrutura): Conteúdo Principal -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+
+        <!-- ABA 1: HOME / ATIVIDADE PRÁTICA -->
+        <section id="tab-home" class="tab-content block">
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-indigo-500 mb-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">👋 Bem-vindo ao mundo do HTML!</h2>
+                <p class="text-slate-600">HTML (HyperText Markup Language) é a linguagem usada para criar a estrutura de todas as páginas da web. Vamos começar colocando a mão na massa?</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Coluna de Instruções -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="bg-indigo-100 text-indigo-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                        Desafio Inicial
+                    </h3>
+                    <div class="bg-white p-6 rounded-xl shadow-sm space-y-4">
+                        <p>Tente reproduzir os seguintes elementos no editor ao lado (ou abaixo no celular):</p>
+                        
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i>
+                                <div>
+                                    <strong>Um Título (HTML):</strong> Use a tag <span class="tag-highlight">&lt;h1&gt;Meu Título&lt;/h1&gt;</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i>
+                                <div>
+                                    <strong>Texto em Negrito (HTML):</strong> Use a tag <span class="tag-highlight">&lt;b&gt;texto forte&lt;/b&gt;</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i>
+                                <div>
+                                    <strong>Uma Imagem (HTML):</strong> Copie e cole este código:<br>
+                                    <code class="text-xs bg-slate-100 p-1 block mt-1 rounded text-slate-600 break-all select-all">&lt;img src="https://placehold.co/300x150" width="300"&gt;</code>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-6 p-4 bg-yellow-50 rounded-lg text-sm text-yellow-800 border border-yellow-200">
+                            <i class="fa-regular fa-lightbulb mr-2"></i> Dica: O HTML funciona com tags de abertura <code>&lt;tag&gt;</code> e fechamento <code>&lt;/tag&gt;</code>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna do Editor Interativo -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="bg-indigo-100 text-indigo-700 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                        Playground (Teste Aqui)
+                    </h3>
+                    
+                    <div class="flex flex-col h-[400px]">
+                        <label class="text-xs font-bold text-slate-500 uppercase mb-1">Seu Código HTML:</label>
+                        <textarea id="html-input" class="code-editor w-full h-1/2 p-4 rounded-t-lg resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500" spellcheck="false" placeholder="Digite seu código HTML aqui..."><!-- Escreva seu código aqui -->
+<h1>Olá Mundo!</h1>
+<p>Este é meu <b>primeiro</b> site.</p>
+<!-- Tente adicionar a imagem aqui embaixo -->
+</textarea>
+                        
+                        <label class="text-xs font-bold text-slate-500 uppercase mt-2 mb-1">Resultado Visual:</label>
+                        <div id="html-preview" class="preview-area w-full h-1/2 p-4 rounded-b-lg overflow-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 2: ESTRUTURA BÁSICA -->
+        <section id="tab-structure" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Estrutura de uma Página</h2>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-6">
+                <p class="mb-4">Todo arquivo HTML segue uma "receita de bolo" básica. Pense nele como um corpo humano:</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-slate-800 rounded-lg p-4 text-white font-mono text-sm overflow-x-auto">
+<pre>
+<span class="text-gray-400">&lt;!DOCTYPE html&gt;</span>
+<span class="text-blue-300">&lt;html&gt;</span>
+  <span class="text-green-300">&lt;head&gt;</span>
+    <span class="text-gray-400">&lt;!-- Metadados (Informações invisíveis) --&gt;</span>
+    <span class="text-purple-300">&lt;title&gt;</span>Título na Aba<span class="text-purple-300">&lt;/title&gt;</span>
+  <span class="text-green-300">&lt;/head&gt;</span>
+  
+  <span class="text-yellow-300">&lt;body&gt;</span>
+    <span class="text-gray-400">&lt;!-- Conteúdo Visual (HTML) --&gt;</span>
+    <span class="text-pink-300">&lt;h1&gt;</span>Conteúdo Principal<span class="text-pink-300">&lt;/h1&gt;</span>
+  <span class="text-yellow-300">&lt;/body&gt;</span>
+<span class="text-blue-300">&lt;/html&gt;</span>
+</pre>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="p-3 bg-blue-50 rounded border-l-4 border-blue-400">
+                            <strong>&lt;html&gt;</strong>: É a caixa que guarda tudo. O início e o fim do documento.
+                        </li>
+                        <li class="p-3 bg-green-50 rounded border-l-4 border-green-400">
+                            <strong>&lt;head&gt;</strong> (Cabeça): Configurações invisíveis para o usuário (título da aba, estilo, acentos).
+                        </li>
+                        <li class="p-3 bg-yellow-50 rounded border-l-4 border-yellow-400">
+                            <strong>&lt;body&gt;</strong> (Corpo): Tudo o que você vê na tela (textos, imagens, botões) deve ficar aqui dentro.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 3: TEXTOS E FORMATAÇÃO -->
+        <section id="tab-text" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Trabalhando com Textos</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Títulos -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-3 text-indigo-600">Títulos (HTML)</h3>
+                    <p class="text-sm text-slate-500 mb-4">Existem 6 níveis de títulos, do mais importante (h1) ao menos importante (h6). Eles dão estrutura semântica.</p>
+                    
+                    <div class="space-y-2 border p-4 rounded bg-gray-50">
+                        <h1 class="text-4xl border-b pb-1">&lt;h1&gt; Título Gigante</h1>
+                        <h2 class="text-3xl border-b pb-1">&lt;h2&gt; Subtítulo</h2>
+                        <h3 class="text-2xl border-b pb-1">&lt;h3&gt; Título Médio</h3>
+                        <h6 class="text-lg text-gray-500">&lt;h6&gt; Título Pequeno</h6>
+                    </div>
+                </div>
+
+                <!-- Parágrafos e Estilos -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-3 text-indigo-600">Parágrafos e Estilos</h3>
+                    <p class="text-sm text-slate-500 mb-4">Tags para estruturar e dar ênfase ao texto.</p>
+                    
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-2">Tag HTML</th>
+                                <th class="p-2">Função</th>
+                                <th class="p-2">Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr>
+                                <td class="p-2 font-mono text-red-500">&lt;p&gt;</td>
+                                <td class="p-2">Parágrafo (Bloco de texto)</td>
+                                <td class="p-2">Texto normal</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-mono text-red-500">&lt;b&gt;</td>
+                                <td class="p-2">Negrito (Destaque visual)</td>
+                                <td class="p-2"><b>Texto</b></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-mono text-red-500">&lt;i&gt;</td>
+                                <td class="p-2">Itálico (Ênfase)</td>
+                                <td class="p-2"><i>Texto</i></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-mono text-red-500">&lt;u&gt;</td>
+                                <td class="p-2">Sublinhado</td>
+                                <td class="p-2"><u>Texto</u></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 4: MÍDIA E LINKS -->
+        <section id="tab-media" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Imagens e Links</h2>
+            
+            <div class="space-y-6">
+                <!-- Imagens -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-pink-500">
+                    <h3 class="text-xl font-bold mb-3">📸 Colocando Imagens (Elemento HTML)</h3>
+                    <p class="mb-2">A tag de imagem é especial: ela <strong>não tem fechamento</strong>. Você precisa dizer a "fonte" (src) da imagem.</p>
+                    
+                    <div class="bg-slate-800 text-white p-3 rounded font-mono text-sm mb-4">
+                        &lt;img src="url-da-imagem.jpg" alt="Descrição para cegos"&gt;
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded">
+                        <img src="https://placehold.co/100" alt="Exemplo" class="rounded shadow-sm">
+                        <p class="text-sm text-slate-600">
+                            <strong>src (Atributo):</strong> O endereço da imagem.<br>
+                            <strong>alt (Atributo):</strong> Texto alternativo (importante para acessibilidade).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-3">🔗 Criando Links (Elemento HTML)</h3>
+                    <p class="mb-2">Usamos a tag <code>&lt;a&gt;</code> (anchor/âncora) com o atributo <code>href</code>.</p>
+                    
+                    <div class="bg-slate-800 text-white p-3 rounded font-mono text-sm mb-4">
+                        &lt;a href="https://www.google.com" target="_blank"&gt;Clique aqui para ir ao Google&lt;/a&gt;
+                    </div>
+
+                    <div class="p-4 bg-blue-50 rounded">
+                        <p>Resultado: <a href="https://www.google.com" target="_blank" class="text-blue-600 underline font-bold hover:text-blue-800">Clique aqui para ir ao Google</a></p>
+                        <p class="text-xs text-slate-500 mt-2">* O atributo <code>target="_blank"</code> faz abrir em nova aba.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOVA ABA: HTML vs CSS (CONCEITOS) -->
+        <section id="tab-concepts" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Entendendo o Código: HTML vs CSS</h2>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-8">
+                <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-8">
+                    <div class="text-center p-4 bg-gray-100 rounded-lg w-full md:w-1/3 border-2 border-gray-300">
+                        <i class="fa-solid fa-bone text-4xl text-gray-500 mb-2"></i>
+                        <h3 class="text-xl font-bold">HTML</h3>
+                        <p class="text-sm text-gray-600 font-bold">Estrutura (Esqueleto)</p>
+                        <p class="text-xs mt-2">Define <strong>O QUE</strong> é o elemento.<br>(Um botão, um título, uma imagem)</p>
+                    </div>
+                    <div class="text-2xl text-gray-400">+</div>
+                    <div class="text-center p-4 bg-pink-100 rounded-lg w-full md:w-1/3 border-2 border-pink-300">
+                        <i class="fa-solid fa-shirt text-4xl text-pink-500 mb-2"></i>
+                        <h3 class="text-xl font-bold text-pink-600">CSS</h3>
+                        <p class="text-sm text-pink-600 font-bold">Estilo (Roupa)</p>
+                        <p class="text-xs mt-2 text-pink-800">Define <strong>COMO</strong> ele se parece.<br>(Cor, tamanho, borda, sombra)</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold mb-4 border-b pb-2">Exemplo Prático: Um Botão</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- HTML Puro -->
+                    <div class="border p-4 rounded bg-gray-50">
+                        <h4 class="font-bold text-gray-700 mb-2">Apenas HTML (Sem Estilo)</h4>
+                        <div class="mb-3">
+                            <button>Clique em Mim</button>
+                        </div>
+                        <div class="bg-slate-800 text-white p-2 rounded text-xs font-mono">
+                            &lt;button&gt;Clique em Mim&lt;/button&gt;
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">O navegador mostra o padrão do sistema.</p>
+                    </div>
+
+                    <!-- HTML + CSS -->
+                    <div class="border p-4 rounded bg-indigo-50 border-indigo-200">
+                        <h4 class="font-bold text-indigo-700 mb-2">HTML + CSS (Estilizado)</h4>
+                        <div class="mb-3">
+                            <button class="bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700">Clique em Mim</button>
+                        </div>
+                        <div class="bg-slate-800 text-white p-2 rounded text-xs font-mono">
+                            &lt;button <span class="text-pink-300">class="bg-indigo-600 text-white..."</span>&gt;<br>
+                            &nbsp;&nbsp;Clique em Mim<br>
+                            &lt;/button&gt;
+                        </div>
+                        <p class="text-xs text-indigo-600 mt-2">O atributo <code>class</code> conecta o HTML às regras de CSS (cores, espaçamento).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 text-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-yellow-400">Glossário do Código</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <strong class="text-red-400 block mb-1">&lt;Tag&gt; (HTML)</strong>
+                        <p class="opacity-80">O nome do comando entre os sinais de menor e maior. Ex: <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>.</p>
+                    </div>
+                    <div>
+                        <strong class="text-green-400 block mb-1">Atributo (HTML)</strong>
+                        <p class="opacity-80">Configurações extras dentro da tag de abertura. Ex: <code>src="..."</code> na imagem ou <code>href="..."</code> no link.</p>
+                    </div>
+                    <div>
+                        <strong class="text-pink-400 block mb-1">Estilo/Class (CSS)</strong>
+                        <p class="opacity-80">Define a aparência. Geralmente usamos o atributo <code>class</code> ou <code>style</code> para aplicar cores e formas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- HTML (Estrutura): Rodapé -->
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center mt-auto">
+        <p>Desenvolvido para fins educativos.</p>
+        <p class="text-sm">Continue praticando para dominar a web!</p>
+    </footer>
+
+    <!-- JavaScript (Comportamento): Script para funcionalidade -->
+    <script>
+        // Função Javascript para alternar as abas
+        function switchTab(tabId) {
+            // Esconder todo o conteúdo
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // Remover estilo ativo dos botões
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-600');
+                btn.classList.add('bg-indigo-500', 'text-white');
+            });
+
+            // Mostrar a aba selecionada
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Adicionar estilo ativo ao botão selecionado
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-indigo-500', 'text-white');
+            activeBtn.classList.add('bg-white', 'text-indigo-600');
+        }
+
+        // Lógica do Editor de Código em Tempo Real
+        const input = document.getElementById('html-input');
+        const preview = document.getElementById('html-preview');
+
+        function updatePreview() {
+            preview.innerHTML = input.value;
+        }
+
+        // Atualizar quando digitar
+        input.addEventListener('input', updatePreview);
+
+        // Atualizar ao carregar a página
+        updatePreview();
+    </script>
+</body>
+</html>
