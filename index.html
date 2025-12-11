@@ -27,6 +27,14 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
         /* CSS (Estilo): Estilo para destacar as tags no texto explicativo */
         .tag-highlight {
             background-color: #f1f5f9;
@@ -68,9 +76,12 @@
                 <button onclick="switchTab('media')" id="btn-media" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
                     <i class="fa-solid fa-image mr-2"></i>Mídia e Links
                 </button>
-                <!-- Novo Botão para a aba HTML vs CSS -->
                 <button onclick="switchTab('concepts')" id="btn-concepts" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
                     <i class="fa-solid fa-scale-balanced mr-2"></i>HTML vs CSS
+                </button>
+                <!-- Novo Botão WebQuest -->
+                <button onclick="switchTab('webquest')" id="btn-webquest" class="tab-btn bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold shadow transition hover:bg-indigo-400">
+                    <i class="fa-solid fa-gamepad mr-2"></i>WebQuest
                 </button>
             </nav>
         </div>
@@ -284,7 +295,7 @@
             </div>
         </section>
 
-        <!-- NOVA ABA: HTML vs CSS (CONCEITOS) -->
+        <!-- ABA 5: HTML vs CSS (CONCEITOS) -->
         <section id="tab-concepts" class="tab-content hidden">
             <h2 class="text-3xl font-bold text-slate-800 mb-6">Entendendo o Código: HTML vs CSS</h2>
             
@@ -354,14 +365,22 @@
             </div>
         </section>
 
+        <!-- NOVA ABA: WEBQUEST -->
+        <section id="tab-webquest" class="tab-content hidden h-full">
+            <div id="webquest-app" class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden min-h-[500px] flex flex-col my-8">
+                <!-- O conteúdo da WebQuest será injetado aqui pelo JavaScript -->
+            </div>
+        </section>
+
     </main>
 
     <!-- HTML (Estrutura): Rodapé -->
     <footer class="bg-slate-800 text-slate-400 py-6 text-center mt-auto">
-        <p>Desenvolvido para fins educativos por Edu Jacques.</p>
+        <p>Desenvolvido para fins educativos.</p>
+        <p class="text-sm">Elaborado por Edu Jacques com apoio do Gemini</p>
     </footer>
 
-    <!-- JavaScript (Comportamento): Script para funcionalidade -->
+    <!-- JavaScript (Comportamento): Scripts gerais e WebQuest -->
     <script>
         // Função Javascript para alternar as abas
         function switchTab(tabId) {
@@ -394,11 +413,206 @@
         }
 
         // Atualizar quando digitar
-        input.addEventListener('input', updatePreview);
+        if(input) {
+            input.addEventListener('input', updatePreview);
+            updatePreview();
+        }
 
-        // Atualizar ao carregar a página
-        updatePreview();
+        // ---------------------------------------------------------
+        // LÓGICA DA WEBQUEST (Adaptada de React para Vanilla JS)
+        // ---------------------------------------------------------
+        
+        // Estado da WebQuest
+        let wqCurrentStep = 0;
+        const wqTotalSteps = 2;
+        let wqUserAnswer = "";
+
+        // Elemento container
+        const wqContainer = document.getElementById('webquest-app');
+
+        // Normalização de string
+        const normalizeString = (str) => {
+            return str
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+        };
+
+        // Renderiza a WebQuest baseada no passo atual
+        function renderWebQuest() {
+            let htmlContent = '';
+
+            // Barra de Progresso (se passo > 0 e < final)
+            if (wqCurrentStep > 0 && wqCurrentStep <= wqTotalSteps) {
+                htmlContent += `
+                <div class="bg-slate-50 border-b border-slate-100 px-6 py-4">
+                    <div class="flex justify-between text-sm font-medium text-slate-500 mb-2">
+                        <span>Progresso</span>
+                        <span>Questão ${wqCurrentStep} de ${wqTotalSteps}</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                        <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-500 ease-out" style="width: ${(wqCurrentStep / wqTotalSteps) * 100}%"></div>
+                    </div>
+                </div>`;
+            }
+
+            htmlContent += '<div class="flex-grow p-8 md:p-12 flex flex-col justify-center animate-fade-in">';
+
+            // Telas
+            if (wqCurrentStep === 0) {
+                // TELA INICIAL
+                htmlContent += `
+                    <div class="text-center space-y-6">
+                        <div class="bg-blue-100 p-4 rounded-full w-24 h-24 mx-auto flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-book-open text-4xl text-blue-600"></i>
+                        </div>
+                        <h1 class="text-4xl font-bold text-slate-800">WebQuest: Ferramentas Digitais</h1>
+                        <p class="text-lg text-slate-600 max-w-lg mx-auto">
+                            Bem-vindo à jornada sobre Ferramentas Digitais de Ensino-Aprendizagem. 
+                            Para avançar no conteúdo, você precisará demonstrar seu conhecimento sobre 
+                            a história e os conceitos fundamentais da internet.
+                        </p>
+                        <button onclick="wqStart()" class="mt-8 px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all flex items-center gap-2 mx-auto shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Iniciar Desafio <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+            } else if (wqCurrentStep === 1) {
+                // QUESTÃO 1
+                htmlContent += wqGetQuestionHTML(
+                    '<i class="fa-solid fa-circle-nodes text-3xl text-purple-600"></i>', // Icon
+                    'Conectividade e Estrutura', // Title
+                    'Ao analisarmos a infraestrutura global de informação, percebemos que ela não é linear. Ela é formada por nós e conexões que se entrelaçam de forma complexa, permitindo que a informação viaje por múltiplos caminhos.', // Context
+                    'Qual a metáfora utilizada para descrever a organização das pessoas e dispositivos interconectados?', // Question
+                    'Dica: Pense em algo criado por uma aranha.' // Hint
+                );
+            } else if (wqCurrentStep === 2) {
+                // QUESTÃO 2
+                htmlContent += wqGetQuestionHTML(
+                    '<i class="fa-solid fa-earth-americas text-3xl text-green-600"></i>', // Icon
+                    'Origens Históricas', // Title
+                    'Antes de se tornar a rede global que conhecemos hoje, a internet nasceu como um projeto militar (ARPANET) durante o período da Guerra Fria. O objetivo era criar uma rede de comunicação descentralizada que resistisse a ataques.', // Context
+                    'Qual país ofereceu condições para o surgimento do protótipo do que seria a internet?', // Question
+                    'Dica: É uma potência da América do Norte.' // Hint
+                );
+            } else if (wqCurrentStep === 3) {
+                // SUCESSO
+                htmlContent += `
+                    <div class="text-center space-y-6">
+                        <div class="bg-green-100 p-4 rounded-full w-24 h-24 mx-auto flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-trophy text-4xl text-green-600"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-800">Parabéns!</h2>
+                        <p class="text-lg text-slate-600">
+                            Você completou a WebQuest com sucesso. Você demonstrou compreender a origem e a estrutura fundamental das ferramentas digitais que usamos para o ensino e aprendizagem.
+                        </p>
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 mt-6 text-left max-w-lg mx-auto">
+                            <h3 class="font-semibold text-slate-700 mb-2">Resumo do Aprendizado:</h3>
+                            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                                <li>A <strong>Web</strong> (Teia) é a metáfora central da nossa conectividade.</li>
+                                <li>Os <strong>Estados Unidos</strong> financiaram a ARPANET, precursora da internet.</li>
+                            </ul>
+                        </div>
+                        <button onclick="wqReset()" class="mt-8 px-6 py-2 border-2 border-slate-300 text-slate-600 rounded-lg font-semibold hover:bg-slate-100 transition-colors flex items-center gap-2 mx-auto">
+                            <i class="fa-solid fa-rotate-left"></i> Reiniciar WebQuest
+                        </button>
+                    </div>
+                `;
+            }
+
+            htmlContent += '</div>';
+            
+            // Footer
+            htmlContent += `
+                <div class="bg-slate-50 py-4 text-center text-xs text-slate-400 border-t border-slate-100">
+                    Ferramentas Digitais de Ensino-Aprendizagem • Graduação
+                </div>
+            `;
+
+            wqContainer.innerHTML = htmlContent;
+            
+            // Re-focar no input se existir
+            if(document.getElementById('wq-input')) {
+                document.getElementById('wq-input').focus();
+            }
+        }
+
+        // Gera HTML padrão para as questões
+        function wqGetQuestionHTML(icon, title, context, question, hint) {
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="p-2 bg-slate-100 rounded-lg">${icon}</div>
+                        <h2 class="text-xl font-bold text-slate-800">${title}</h2>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 text-slate-700 italic text-sm md:text-base">"${context}"</div>
+                    <div class="py-4">
+                        <label class="block text-lg font-medium text-slate-900 mb-3">${question}</label>
+                        <form onsubmit="wqCheckAnswer(event)" class="relative">
+                            <input type="text" id="wq-input" 
+                                class="w-full p-4 pr-12 rounded-lg border-2 border-slate-200 outline-none transition-all text-lg focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" 
+                                placeholder="Digite sua resposta..." value="${wqUserAnswer}" oninput="wqUserAnswer = this.value">
+                            <button type="submit" class="absolute right-2 top-2 bottom-2 bg-blue-600 text-white px-4 rounded-md font-medium hover:bg-blue-700 transition-colors">Enviar</button>
+                        </form>
+                        <div id="wq-feedback" class="mt-3 min-h-[24px]">
+                            <p class="text-slate-400 text-xs text-right mt-1">${hint}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Funções de Controle
+        function wqStart() {
+            wqCurrentStep = 1;
+            wqUserAnswer = "";
+            renderWebQuest();
+        }
+
+        function wqReset() {
+            wqCurrentStep = 0;
+            wqUserAnswer = "";
+            renderWebQuest();
+        }
+
+        function wqCheckAnswer(e) {
+            e.preventDefault();
+            const normalized = normalizeString(wqUserAnswer);
+            let isCorrect = false;
+
+            if (wqCurrentStep === 1) {
+                if (['web', 'a web', 'world wide web', 'rede'].includes(normalized)) isCorrect = true;
+            } else if (wqCurrentStep === 2) {
+                if (['estados unidos', 'eua', 'usa', 'estados unidos da america'].includes(normalized)) isCorrect = true;
+            }
+
+            const feedbackDiv = document.getElementById('wq-feedback');
+            const inputEl = document.getElementById('wq-input');
+
+            if (isCorrect) {
+                // Sucesso
+                inputEl.classList.remove('border-slate-200', 'border-red-300', 'bg-red-50', 'text-red-900');
+                inputEl.classList.add('border-green-300', 'bg-green-50', 'text-green-900');
+                inputEl.disabled = true;
+                
+                feedbackDiv.innerHTML = `<p class="text-green-600 text-sm flex items-center gap-2 font-semibold"><i class="fa-solid fa-circle-check"></i> Correto! Avançando...</p>`;
+                
+                setTimeout(() => {
+                    wqCurrentStep++;
+                    wqUserAnswer = "";
+                    renderWebQuest();
+                }, 1500);
+            } else {
+                // Erro
+                inputEl.classList.add('border-red-300', 'bg-red-50', 'text-red-900');
+                feedbackDiv.innerHTML = `<p class="text-red-600 text-sm flex items-center gap-2 animate-shake"><i class="fa-solid fa-circle-exclamation"></i> Resposta incorreta. Tente novamente.</p>`;
+            }
+        }
+
+        // Inicializa a WebQuest
+        renderWebQuest();
+
     </script>
 </body>
-
 </html>
